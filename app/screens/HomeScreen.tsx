@@ -1,14 +1,24 @@
-import { Button } from '@react-navigation/elements';
-import { router } from 'expo-router';
-import { Text, View } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, Text, View } from 'react-native';
+import { Provider } from 'react-redux';
+import { store } from '../store/store';
 
-export default function HomeScreen({ navigation }: any) {
+export default function App() {
   return (
-    <View>
-      <Text>Welcome to TrackCraft!</Text>
-      <Button onPressIn={() => router.navigate('/screens/InventoryScreen')}>
-        View Inventory
-      </Button>
-    </View>
+    <Provider store={store}>
+      <View style={styles.container}>
+        <Text>TrackCraft</Text>
+        <StatusBar style="auto" />
+      </View>
+    </Provider>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});
